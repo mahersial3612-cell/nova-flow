@@ -106,7 +106,7 @@ class Assistant(
                     bluetooth.stopMic()
                     submit(t)
                 },
-                onError = { e ->
+                fail = { e ->
                     bluetooth.stopMic()
                     _state.update { it.copy(phase = Phase.IDLE, partial = "", error = e) }
                 },
